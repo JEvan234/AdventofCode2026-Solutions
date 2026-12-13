@@ -9,11 +9,35 @@ import (
 func main() {
 	var input_string string
 	read_input(&input_string)
-	println(input_string)
+	//println(input_string)
+
+	// tree test
+	var treenum int = 0
+
+	var currentx = 0
+	var currenty = 0
+
+	var allXcords []int = make([]int, 0)
+	var allYcords []int = make([]int, 0)
+
+	for i := range input_string {
+		currentx++
+		switch input_string[i] {
+		case '\n':
+			currenty++
+			currentx = 0
+			treenum++
+		case '#':
+			allXcords = append(allXcords, currentx)
+			allYcords = append(allYcords, currenty)
+		}
+	}
+
+	// try to make a tree struct and search through trees that way? should be 300 for my solution
 }
 
 func read_input(input *string) {
-	path := filepath.Join("/users/zane/Downloads/", "input_day3.txt") // "/user/"" for mac "/home/"" for linux
+	path := filepath.Join("/users/zane/Downloads/", "input_day3.txt") // "/users/"" for mac "/home/"" for linux
 	dat, err := os.ReadFile(path)
 	check(err)
 	//fmt.Print(string(dat))
